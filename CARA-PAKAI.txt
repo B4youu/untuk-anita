@@ -1,0 +1,16 @@
+CARA PAKAI WEB UCAPAN TAHUN BARU 2027 (ANITA HANAFIAH)
+======================================================
+
+1. Ekstrak file ZIP ini ke satu folder.
+2. Siapkan lagu favoritmu (format .mp3), lalu masukkan ke dalam folder
+   'ucapan-2027-anita' (sejajar dengan file index.html) dan ubah namanya menjadi:
+   musik.mp3
+   (Musik akan otomatis menyala saat tombol "Buka Ucapan" ditekan, tanpa tombol play/pause).
+3. Untuk langsung mencoba di HP atau laptop, buka file index.html.
+4. Agar bisa dikirim lewat link ke Anita (bisa dibuka lancar di Android & iPhone):
+   - Upload seluruh isi folder 'ucapan-2027-anita' (index.html, musik.mp3, dan folder assets/)
+     ke GitHub Pages, Netlify Drop, atau Vercel.
+
+Catatan:
+- Semua 6 foto kenangan dan 3 screenshot chat sudah otomatis terpasang di folder assets/.
+- Tampilan sudah dioptimalkan untuk layar Android & iPhone (Safari/Chrome).

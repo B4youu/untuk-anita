@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff6f3" id="themeColorMeta" />
+  <title>Happy New Year 2027, Anita Hanafiah ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pastel: linear-gradient(165deg, #fff9f6 0%, #fdeee9 48%, #f8e6ee 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --text-main: #3b2a30;
+      --text-soft: #755b65;
+      --accent: #d9778b;
+      --accent-dark: #c05b70;
+      --accent-soft: #fce8ed;
+      --border-soft: rgba(217, 119, 139, 0.18);
+      --shadow-soft: 0 14px 36px rgba(120, 65, 82, 0.11);
+      --shadow-polaroid: 0 12px 28px rgba(90, 48, 62, 0.14);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-pastel);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.9s ease, color 0.6s ease;
+    }
+
+    body.night-mode {
+      background: linear-gradient(180deg, #070b1a 0%, #101733 52%, #1d1b3a 100%);
+      color: #f6f2f8;
+    }
+
+    /* Ambient floating sparkles (day mode) */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      transition: opacity 0.8s ease;
+    }
+    body.night-mode .ambient-layer {
+      opacity: 0;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(236,162,180,0.35) 65%, transparent 100%);
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+
+    /* Night sky stars + fireworks canvas */
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    body.night-mode .stars-layer {
+      opacity: 1;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    body.night-mode #fireworksCanvas {
+      opacity: 1;
+    }
+
+    /* Main app wrapper */
+    .app-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: calc(22px + var(--safe-top)) 18px calc(32px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      width: 100%;
+      animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Card */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 26px 20px 24px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    /* Badge */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    /* Polaroid */
+    .polaroid {
+      position: relative;
+      background: #ffffff;
+      padding: 10px 10px 18px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-polaroid);
+      margin: 0 auto 20px;
+      max-width: 285px;
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.015);
+    }
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 68px;
+      height: 20px;
+      background: rgba(244, 196, 206, 0.65);
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 28%;
+      border-radius: 8px;
+      display: block;
+    }
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 21px;
+      color: #5b414a;
+      margin-top: 10px;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 25px;
+      line-height: 1.28;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 23px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-soft);
+      margin-bottom: 22px;
+      padding: 0 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #df7f93 0%, #c86278 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(200, 98, 120, 0.28);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 10px 24px rgba(200, 98, 120, 0.36);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text-soft);
+      border: 1px solid var(--border-soft);
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .nav-row .btn-ghost {
+      width: auto;
+      min-width: 94px;
+      flex-shrink: 0;
+    }
+    .nav-row .btn-primary {
+      flex: 1;
+    }
+
+    /* Page 2: Gallery & Chats */
+    .section-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border-soft);
+      padding: 5px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.25s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #df7f93 0%, #c86278 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(200, 98, 120, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: pageFadeIn 0.35s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .memory-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 8px 8px 12px;
+      box-shadow: 0 8px 22px rgba(105, 58, 72, 0.09);
+      border: 1px solid rgba(217, 119, 139, 0.12);
+      cursor: pointer;
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .memory-card:active {
+      transform: scale(0.97);
+    }
+    .memory-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .memory-caption {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-soft);
+      text-align: left;
+      padding: 0 2px;
+    }
+
+    .tap-hint {
+      text-align: center;
+      font-size: 12px;
+      color: #9b7f89;
+      margin-top: 12px;
+    }
+
+    /* Chat Cards */
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .chat-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 10px 10px 14px;
+      box-shadow: 0 10px 24px rgba(105, 58, 72, 0.09);
+      border: 1px solid rgba(217, 119, 139, 0.14);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .chat-card:active {
+      transform: scale(0.985);
+    }
+    .chat-img-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #231826;
+      margin-bottom: 10px;
+    }
+    .chat-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chat-caption {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-main);
+      padding: 0 4px;
+      text-align: left;
+    }
+
+    /* Page 3: Envelope & Letter */
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 6px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 268px;
+      height: 182px;
+      margin: 18px auto 16px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.35s ease, opacity 0.45s ease;
+    }
+    .envelope-wrapper:active {
+      transform: scale(0.97);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #e9a1b0;
+      border-radius: 14px;
+      box-shadow: 0 16px 34px rgba(164, 82, 102, 0.22);
+    }
+
+    .envelope-letter-preview {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 148px;
+      background: #fffdfb;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+    .envelope-letter-preview span {
+      font-family: 'Caveat', cursive;
+      font-size: 23px;
+      color: #c05b70;
+    }
+    .letter-lines {
+      width: 72%;
+      height: 4px;
+      background: #f3dce2;
+      border-radius: 4px;
+    }
+    .letter-lines.short {
+      width: 48%;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 134px solid #f4bbc7;
+      border-right: 134px solid #f0b1bf;
+      border-bottom: 102px solid #f7c7d1;
+      border-top: 80px solid transparent;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 134px solid transparent;
+      border-right: 134px solid transparent;
+      border-top: 104px solid #e596a7;
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      filter: drop-shadow(0 4px 6px rgba(130, 58, 75, 0.14));
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f2b7c3, #c85c74);
+      box-shadow: 0 4px 12px rgba(152, 54, 76, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      z-index: 5;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+    .envelope-wrapper.opened .envelope-letter-preview {
+      transform: translateY(-64px);
+    }
+
+    .open-hint {
+      font-size: 13px;
+      color: var(--accent-dark);
+      font-weight: 600;
+      background: var(--accent-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      animation: gentlePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    /* Opened Full Letter Card */
+    .letter-paper {
+      display: none;
+      background: #fffdfb;
+      border: 1px solid rgba(217, 119, 139, 0.22);
+      border-radius: 22px;
+      padding: 26px 22px 24px;
+      box-shadow: 0 16px 38px rgba(120, 65, 82, 0.13);
+      text-align: left;
+      position: relative;
+      animation: letterReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .letter-paper.show {
+      display: block;
+    }
+
+    @keyframes letterReveal {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-date {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .letter-body p {
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: #423036;
+      margin-bottom: 14px;
+    }
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(217, 119, 139, 0.28);
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      color: var(--accent-dark);
+      text-align: right;
+    }
+
+    /* Page 4: Night Sky Closing */
+    .night-card {
+      background: rgba(18, 24, 52, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      padding: 26px 20px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .night-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 214, 153, 0.14);
+      color: #ffd9a0;
+      border: 1px solid rgba(255, 214, 153, 0.24);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .night-polaroid {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 10px 10px 16px;
+      border-radius: 14px;
+      max-width: 245px;
+      margin: 0 auto 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      transform: rotate(1.2deg);
+    }
+    .night-polaroid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 8px;
+      display: block;
+    }
+    .night-polaroid .polaroid-caption {
+      font-size: 20px;
+      color: #35293c;
+      margin-top: 9px;
+    }
+
+    .night-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .night-text {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: rgba(240, 236, 250, 0.88);
+      margin-bottom: 22px;
+      padding: 0 4px;
+    }
+
+    .night-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-fireworks {
+      background: linear-gradient(135deg, #f4a261 0%, #e76f51 100%);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(231, 111, 81, 0.34);
+    }
+
+    .btn-wish {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-restart {
+      margin-top: 16px;
+      background: transparent;
+      border: none;
+      color: rgba(220, 218, 240, 0.65);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 14px;
+    }
+    .btn-restart:hover {
+      color: #fff;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 10, 18, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
+      animation: fadeInFast 0.22s ease;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+
+    @keyframes fadeInFast {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: calc(14px + var(--safe-top));
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 76dvh;
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 13.5px;
+      line-height: 1.55;
+      text-align: center;
+      max-width: 380px;
+      margin-top: 14px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: calc(24px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(255, 255, 255, 0.95);
+      color: #2b2135;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Floating wishes */
+    .floating-wish {
+      position: fixed;
+      pointer-events: none;
+      z-index: 998;
+      font-size: 22px;
+      animation: wishRise 2.4s ease-out forwards;
+    }
+
+    @keyframes wishRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-220px) scale(1.25); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Audio (Autoplay on first tap, no visible player) -->
+  <audio id="bgMusic" src="musik.mp3" loop preload="auto" playsinline></audio>
+
+  <!-- Ambient Effects -->
+  <div class="ambient-layer" id="ambientLayer"></div>
+  <div class="stars-layer" id="starsLayer"></div>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <main class="app-container">
+    <!-- PAGE 1: OPENING -->
+    <section class="page active" id="page1">
+      <div class="card">
+        <div class="pill-badge">✨ 2026 → 2027</div>
+        <div class="polaroid">
+          <img src="assets/foto-pembuka.jpg" alt="Kenangan Pembuka" />
+          <div class="polaroid-caption">Untuk Anita Hanafiah</div>
+        </div>
+        <h1>Happy New Year 2027, Anita Hanafiah ✨</h1>
+        <p class="subtitle">
+          Sedikit kilas balik dan doa baik sebelum melangkah ke tahun yang baru.
+        </p>
+        <button class="btn btn-primary" id="startBtn">
+          Buka Ucapan →
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: GALLERY & CHATS -->
+    <section class="page" id="page2">
+      <div class="section-header">
+        <h2>Kilas Balik</h2>
+        <p class="subtitle" style="margin-bottom: 0;">
+          Beberapa potongan foto dan obrolan yang pernah bikin hari-hari terasa hangat.
+        </p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="photos" role="tab" aria-selected="true">📸 Foto Kenangan</button>
+        <button class="tab-btn" data-tab="chats" role="tab" aria-selected="false">💬 Potongan Chat</button>
+      </div>
+
+      <!-- TAB: PHOTOS -->
+      <div class="tab-panel active" id="tab-photos">
+        <div class="photo-grid">
+          <div class="memory-card" data-full="assets/foto-1.jpg" data-caption="Salah satu senyum dan momen paling santai yang pernah ada.">
+            <img src="assets/foto-1.jpg" alt="Kenangan 1" loading="lazy" />
+            <p class="memory-caption">Salah satu senyum dan momen paling santai yang pernah ada.</p>
+          </div>
+          <div class="memory-card" data-full="assets/foto-2.jpg" data-caption="Malam yang sederhana, tapi selalu berhasil bikin ketawa.">
+            <img src="assets/foto-2.jpg" alt="Kenangan 2" loading="lazy" />
+            <p class="memory-caption">Malam yang sederhana, tapi selalu berhasil bikin ketawa.</p>
+          </div>
+          <div class="memory-card" data-full="assets/foto-3.jpg" data-caption="Jalan bareng tanpa banyak rencana, yang penting seru.">
+            <img src="assets/foto-3.jpg" alt="Kenangan 3" loading="lazy" />
+            <p class="memory-caption">Jalan bareng tanpa banyak rencana, yang penting seru.</p>
+          </div>
+          <div class="memory-card" data-full="assets/foto-4.jpg" data-caption="Terima kasih sudah pernah jadi bagian dari hari-hari yang hangat.">
+            <img src="assets/foto-4.jpg" alt="Kenangan 4" loading="lazy" />
+            <p class="memory-caption">Terima kasih sudah pernah jadi bagian dari hari-hari yang hangat.</p>
+          </div>
+        </div>
+        <p class="tap-hint">Ketuk foto untuk melihat ukuran penuh</p>
+      </div>
+
+      <!-- TAB: CHATS -->
+      <div class="tab-panel" id="tab-chats">
+        <div class="chat-list">
+          <div class="chat-card" data-full="assets/chat-1.jpg" data-caption="Momen paling receh—ketiduran pas lagi makan di tangga, beneran definisi pelor.">
+            <div class="chat-img-wrap">
+              <img src="assets/chat-1.jpg" alt="Potongan Chat 1" loading="lazy" />
+            </div>
+            <p class="chat-caption">Momen paling receh—ketiduran pas lagi makan di tangga, beneran definisi pelor.</p>
+          </div>
+
+          <div class="chat-card" data-full="assets/chat-2.jpg" data-caption="Saling nyemangatin pas lagi capek-capeknya kerja di akhir pekan.">
+            <div class="chat-img-wrap">
+              <img src="assets/chat-2.jpg" alt="Potongan Chat 2" loading="lazy" />
+            </div>
+            <p class="chat-caption">Saling nyemangatin pas lagi capek-capeknya kerja di akhir pekan.</p>
+          </div>
+
+          <div class="chat-card" data-full="assets/chat-3.jpg" data-caption="Pernah sejauh ini membayangkan masa depan bareng. Makasih ya, dulu kita pernah seserius itu.">
+            <div class="chat-img-wrap">
+              <img src="assets/chat-3.jpg" alt="Potongan Chat 3" loading="lazy" />
+            </div>
+            <p class="chat-caption">Pernah sejauh ini membayangkan masa depan bareng. Makasih ya, dulu kita pernah seserius itu.</p>
+          </div>
+        </div>
+        <p class="tap-hint">Ketuk gambar chat untuk memperbesar</p>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="goToPage(1)">← Kembali</button>
+        <button class="btn btn-primary" onclick="goToPage(3)">Lanjut ke Surat ✉️</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: INTERACTIVE LETTER -->
+    <section class="page" id="page3">
+      <div class="section-header">
+        <h2>Catatan Kecil untuk 2027</h2>
+        <p class="subtitle" id="letterSubtitle" style="margin-bottom: 6px;">
+          Ketuk amplop di bawah untuk membuka pesannya.
+        </p>
+      </div>
+
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope-wrapper" id="envelopeBtn" role="button" aria-label="Buka Surat">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-preview">
+            <span>Untuk Anita...</span>
+            <div class="letter-lines"></div>
+            <div class="letter-lines short"></div>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">✨</div>
+        </div>
+        <div class="open-hint">Ketuk amplop untuk membuka</div>
+      </div>
+
+      <div class="letter-paper" id="letterPaper">
+        <div class="letter-date">Catatan Kecil • Tahun Baru 2027</div>
+        <div class="letter-body">
+          <p>Hai Anita,</p>
+          <p>
+            Nggak terasa sudah masuk tahun 2027. Aku bikin halaman kecil ini cuma buat bilang terima kasih untuk semua cerita, tawa, dan waktu yang pernah kita lewati bareng. Semua hal baik yang pernah ada bakal selalu jadi kenangan yang aku hargai.
+          </p>
+          <p>
+            Di tahun yang baru ini, doa terbaiku selalu buat kamu. Semoga kamu selalu sehat, segala urusanmu dilancarkan, dan yang paling penting semoga kamu selalu bahagia dengan kehidupanmu yang sekarang.
+          </p>
+          <p>
+            Nggak perlu khawatir, aku di sini juga lagi pelan-pelan belajar dan berusaha bahagia dengan caraku sendiri. Semoga 2027 membawa banyak ketenangan dan hal-hal baik buat kita masing-masing.
+          </p>
+          <p>Selamat Tahun Baru 2027. Jaga diri baik-baik ya.</p>
+        </div>
+        <div class="letter-sign">— Selamat Tahun Baru 2027 ✨</div>
+      </div>
+
+      <div class="nav-row" id="letterNav" style="margin-top: 22px;">
+        <button class="btn btn-ghost" onclick="goToPage(2)">← Kembali</button>
+        <button class="btn btn-primary" id="toNightBtn" onclick="goToPage(4)" style="display: none;">
+          Halaman Terakhir 🌙
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CLOSING NIGHT SKY & FIREWORKS -->
+    <section class="page" id="page4">
+      <div class="night-card">
+        <div class="night-badge">🌙 Selamat Datang 2027</div>
+        <div class="night-polaroid">
+          <img src="assets/foto-penutup.jpg" alt="Kenangan Penutup" loading="lazy" />
+          <div class="polaroid-caption">Selamat Tahun Baru 2027 ✨</div>
+        </div>
+        <h2 class="night-title">Bahagia Selalu, Anita</h2>
+        <p class="night-text">
+          “Terima kasih untuk semua ceritanya. Semoga tahun ini jauh lebih ramah dan penuh kebahagiaan buat kita berdua.”
+        </p>
+        <div class="night-actions">
+          <button class="btn btn-fireworks" id="fireworksBtn">
+            Nyalakan Kembang Api 🎆
+          </button>
+          <button class="btn btn-wish" id="wishBtn">
+            Kirim Doa Baik ✨
+          </button>
+        </div>
+        <button class="btn-restart" onclick="restartExperience()">
+          ↺ Ulangi dari Awal
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">×</button>
+    <img id="lightboxImg" src="" alt="Preview" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== 1. BACKGROUND MUSIC (AUTO-PLAY ON FIRST INTERACTION, NO BUTTON) =====
+    const bgMusic = document.getElementById('bgMusic');
+    let musicStarted = false;
+
+    function startBackgroundMusic() {
+      if (musicStarted || !bgMusic) return;
+      bgMusic.volume = 0;
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          musicStarted = true;
+          // Smooth fade-in
+          let vol = 0;
+          const fade = setInterval(() => {
+            vol = Math.min(0.65, vol + 0.05);
+            bgMusic.volume = vol;
+            if (vol >= 0.65) clearInterval(fade);
+          }, 120);
+        }).catch(() => {
+          // Silently wait for next user gesture (iOS Safari / Chrome policy)
+        });
+      }
+    }
+
+    // Attempt autoplay immediately & attach fallback on first tap/click
+    window.addEventListener('DOMContentLoaded', startBackgroundMusic);
+    document.addEventListener('click', startBackgroundMusic, { passive: true });
+    document.addEventListener('touchstart', startBackgroundMusic, { passive: true });
+
+    // ===== 2. AMBIENT SPARKLES & NIGHT STARS =====
+    const ambientLayer = document.getElementById('ambientLayer');
+    for (let i = 0; i < 18; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'sparkle-dot';
+      const size = 6 + Math.random() * 14;
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = Math.random() * 100 + '%';
+      dot.style.animationDuration = (9 + Math.random() * 10) + 's';
+      dot.style.animationDelay = (Math.random() * 8) + 's';
+      ambientLayer.appendChild(dot);
+    }
+
+    const starsLayer = document.getElementById('starsLayer');
+    for (let i = 0; i < 65; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = 1.2 + Math.random() * 2.4;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDuration = (2 + Math.random() * 3.5) + 's';
+      star.style.animationDelay = (Math.random() * 4) + 's';
+      starsLayer.appendChild(star);
+    }
+
+    // ===== 3. PAGE NAVIGATION =====
+    const themeColorMeta = document.getElementById('themeColorMeta');
+    let currentPage = 1;
+
+    function goToPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page' + num);
+      if (target) target.classList.add('active');
+      currentPage = num;
+
+      if (num === 4) {
+        document.body.classList.add('night-mode');
+        themeColorMeta.setAttribute('content', '#070b1a');
+        startFireworksLoop();
+        launchVolley(3);
+      } else {
+        document.body.classList.remove('night-mode');
+        themeColorMeta.setAttribute('content', '#fff6f3');
+        stopFireworksLoop();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      startBackgroundMusic();
+      goToPage(2);
+    });
+
+    function restartExperience() {
+      // Reset envelope state
+      const envelopeBtn = document.getElementById('envelopeBtn');
+      const envelopeStage = document.getElementById('envelopeStage');
+      const letterPaper = document.getElementById('letterPaper');
+      const toNightBtn = document.getElementById('toNightBtn');
+      const letterSubtitle = document.getElementById('letterSubtitle');
+
+      envelopeOpened = false;
+      envelopeBtn.classList.remove('opened');
+      envelopeStage.style.display = 'flex';
+      letterPaper.classList.remove('show');
+      toNightBtn.style.display = 'none';
+      letterSubtitle.textContent = 'Ketuk amplop di bawah untuk membuka pesannya.';
+      goToPage(1);
+    }
+
+    // ===== 4. GALLERY TABS =====
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.remove('active');
+        });
+        document.getElementById('tab-' + target).classList.add('active');
+      });
+    });
+
+    // ===== 5. LIGHTBOX (ZOOM FOTO & CHAT) =====
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.memory-card, .chat-card').forEach(card => {
+      card.addEventListener('click', () => {
+        lightboxImg.src = card.dataset.full;
+        lightboxCaption.textContent = card.dataset.caption || '';
+        lightbox.classList.add('open');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // ===== 6. INTERACTIVE ENVELOPE =====
+    let envelopeOpened = false;
+    const envelopeBtn = document.getElementById('envelopeBtn');
+    const envelopeStage = document.getElementById('envelopeStage');
+    const letterPaper = document.getElementById('letterPaper');
+    const toNightBtn = document.getElementById('toNightBtn');
+    const letterSubtitle = document.getElementById('letterSubtitle');
+
+    envelopeBtn.addEventListener('click', () => {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      envelopeBtn.classList.add('opened');
+
+      setTimeout(() => {
+        envelopeStage.style.display = 'none';
+        letterSubtitle.textContent = 'Terima kasih sudah menyempatkan membaca.';
+        letterPaper.classList.add('show');
+        toNightBtn.style.display = 'inline-flex';
+      }, 650);
+    });
+
+    // ===== 7. WISH BUTTON & TOAST =====
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    const wishMessages = [
+      'Doa baik terkirim ✨ Semoga kamu selalu bahagia ya, Anita.',
+      'Semoga 2027 membawa banyak ketenangan & senyum baru ✨',
+      'Hal-hal baik selalu menyertai langkahmu tahun ini 🌙✨'
+    ];
+    let wishIdx = 0;
+
+    document.getElementById('wishBtn').addEventListener('click', () => {
+      showToast(wishMessages[wishIdx % wishMessages.length]);
+      wishIdx++;
+
+      const symbols = ['✨', '🌟', '🤍', '🌙', '💫'];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-wish';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = (15 + Math.random() * 70) + 'vw';
+        el.style.bottom = (15 + Math.random() * 20) + 'vh';
+        el.style.animationDelay = (Math.random() * 0.45) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2900);
+      }
+    });
+
+    // ===== 8. CANVAS FIREWORKS =====
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animFrame = null;
+    let autoFireworkTimer = null;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const fwColors = ['#ffd166', '#ff9ebb', '#a8dadc', '#f4a261', '#cdb4db', '#ffffff', '#ffcad4'];
+
+    function createBurst(x, y) {
+      const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+      const count = 34 + Math.floor(Math.random() * 18);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 1.6 + Math.random() * 3.8;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.013 + Math.random() * 0.012,
+          size: 1.8 + Math.random() * 2,
+          color
+        });
+      }
+    }
+
+    function launchVolley(count = 4) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const x = window.innerWidth * (0.15 + Math.random() * 0.7);
+          const y = window.innerHeight * (0.12 + Math.random() * 0.36);
+          createBurst(x, y);
+        }, i * 260);
+      }
+    }
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045; // gravity
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      animFrame = requestAnimationFrame(animateFireworks);
+    }
+
+    function startFireworksLoop() {
+      if (!animFrame) animateFireworks();
+      if (!autoFireworkTimer) {
+        autoFireworkTimer = setInterval(() => {
+          if (currentPage === 4) {
+            const x = window.innerWidth * (0.15 + Math.random() * 0.7);
+            const y = window.innerHeight * (0.12 + Math.random() * 0.38);
+            createBurst(x, y);
+          }
+        }, 2100);
+      }
+    }
+
+    function stopFireworksLoop() {
+      if (autoFireworkTimer) {
+        clearInterval(autoFireworkTimer);
+        autoFireworkTimer = null;
+      }
+      if (animFrame) {
+        cancelAnimationFrame(animFrame);
+        animFrame = null;
+      }
+      particles = [];
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+
+    document.getElementById('fireworksBtn').addEventListener('click', () => {
+      launchVolley(5);
+    });
+  </script>
+</body>
+</html>
